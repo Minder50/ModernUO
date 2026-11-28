@@ -14,7 +14,7 @@ public class ReturnOrbeMagicaObjective : QuestObjective
             130,
             300,
             100,
-            "Encuentra el Orbe Mágica y entrégasela a Carlos, el caza tesoros.",
+            "Encuentra la Orbe Mágica y entrégasela a Carlos, el caza tesoros.",
             BaseQuestGump.Blue,
             false,
             false
@@ -29,7 +29,7 @@ public class ReturnOrbeMagicaObjective : QuestObjective
             260,
             270,
             100,
-            Completed ? "Has entregado el Orbe Mágica." : "Aún debes encontrar y entregar el Orbe Mágica.",
+            Completed ? "Has entregado la Orbe Mágica." : "Aún debes encontrar y entregar la Orbe Mágica.",
             BaseQuestGump.Blue,
             false,
             false

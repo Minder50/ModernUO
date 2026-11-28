@@ -34,6 +34,7 @@ public partial class CarlosCazaTesoros : BaseQuester
         AddItem(new FancyShirt(Utility.RandomDyedHue()));
         AddItem(new LongPants(Utility.RandomNondyedHue()));
         AddItem(new Boots());
+        PackItem(new Gold(10_000));
     }
 
     public override void OnTalk(PlayerMobile player, bool contextMenu)
@@ -47,7 +48,7 @@ public partial class CarlosCazaTesoros : BaseQuester
                 return;
             }
 
-            SayTo(player, "Si has encontrado el Orbe Mágica, entrégamela antes de que venza el plazo.");
+            SayTo(player, "Si has encontrado la Orbe Mágica, entrégamela antes de que venza el plazo.");
             return;
         }
 

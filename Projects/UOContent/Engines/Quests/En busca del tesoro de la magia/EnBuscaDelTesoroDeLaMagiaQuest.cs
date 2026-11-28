@@ -23,7 +23,7 @@ public class EnBuscaDelTesoroDeLaMagiaQuest : QuestSystem
     public override object Name => "En busca del tesoro de la magia";
 
     public override object OfferMessage =>
-        "Hola, soy un aventurero muy interesado en los tesoros del Inframundo. En especial busco el Orbe Mágica que está en algún lugar desconocido, en el Castillo de Camelot propiedad de un personaje muy poderoso. Si tienes éxito te recompensaré. Si aceptas tienes quince días para traermelo.";
+        "Hola, soy un aventurero muy interesado en los tesoros del Inframundo. En especial busco la Orbe Mágica que está en algún lugar desconocido, en el Castillo de Camelot propiedad de un personaje muy poderoso. Si tienes éxito te recompensaré. Si aceptas tienes quince días para traermelo.";
 
     public override int Picture => 0x15B5;
 
