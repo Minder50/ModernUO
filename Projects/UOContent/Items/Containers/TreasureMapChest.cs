@@ -70,7 +70,7 @@ public partial class TreasureMapChest : LockableContainer
     {
     }
 
-    public TreasureMapChest(Mobile owner, int level, bool temporary = false) : base(0xE40)
+    public TreasureMapChest(Mobile owner, int level, bool temporary = false, bool fillContents = true) : base(0xE40)
     {
         _owner = owner;
         _level = level;
@@ -78,7 +78,16 @@ public partial class TreasureMapChest : LockableContainer
         _temporary = temporary;
 
         _expireTimer = Timer.DelayCall(TimeSpan.FromHours(3.0), Delete);
-        Fill(this, level);
+
+        if (fillContents)
+        {
+            Fill(this, level);
+        }
+        else
+        {
+            Configure(this, level);
+        }
+
         _filled = true;
     }
 
@@ -172,7 +181,7 @@ public partial class TreasureMapChest : LockableContainer
         }
     }
 
-    public static void Fill(LockableContainer cont, int level)
+    internal static void Configure(LockableContainer cont, int level)
     {
         cont.Movable = false;
         cont.Locked = true;
@@ -180,7 +189,32 @@ public partial class TreasureMapChest : LockableContainer
         if (level == 0)
         {
             cont.LockLevel = ILockpickable.CannotPick;
+            return;
+        }
 
+        cont.TrapType = TrapType.ExplosionTrap;
+        cont.TrapPower = level * 25;
+        cont.TrapLevel = level;
+
+        cont.RequiredSkill = level switch
+        {
+            1 => 36,
+            2 => 76,
+            3 => 84,
+            4 => 92,
+            _ => 100
+        };
+
+        cont.LockLevel = cont.RequiredSkill - 10;
+        cont.MaxLockLevel = cont.RequiredSkill + 40;
+    }
+
+    public static void Fill(LockableContainer cont, int level)
+    {
+        Configure(cont, level);
+
+        if (level == 0)
+        {
             cont.DropItem(new Gold(Utility.RandomMinMax(50, 100)));
 
             if (Utility.RandomDouble() < 0.75)
@@ -190,22 +224,6 @@ public partial class TreasureMapChest : LockableContainer
         }
         else
         {
-            cont.TrapType = TrapType.ExplosionTrap;
-            cont.TrapPower = level * 25;
-            cont.TrapLevel = level;
-
-            cont.RequiredSkill = level switch
-            {
-                1 => 36,
-                2 => 76,
-                3 => 84,
-                4 => 92,
-                _ => 100
-            };
-
-            cont.LockLevel = cont.RequiredSkill - 10;
-            cont.MaxLockLevel = cont.RequiredSkill + 40;
-
             // Publish 67 gold change
             // if (Core.SA)
             // cont.DropItem( new Gold( level * 5000 ) );

@@ -14,7 +14,7 @@ namespace Server.Items;
 [SerializationGenerator(0, false)]
 public partial class TreasureMap : MapItem
 {
-    public const double LootChance = 0.01; // 1% chance to appear as loot
+    public const double LootChance = 0.05; // 5% chance to appear as loot
 
     private static Point2D[] _locations;
     private static Point2D[] _havenLocations;
@@ -383,6 +383,9 @@ public partial class TreasureMap : MapItem
     }
 
     private bool HasRequiredSkill(Mobile from) => from.Skills.Cartography.Value >= GetMinSkillLevel();
+
+    protected virtual TreasureMapChest CreateTreasureMapChest(Mobile owner, bool temporary) =>
+        new(owner, Level, temporary);
 
     public void Decode(Mobile from)
     {
@@ -773,7 +776,7 @@ public partial class TreasureMap : MapItem
             {
                 if (m_Chest == null)
                 {
-                    m_Chest = new TreasureMapChest(m_From, m_TreasureMap.Level, true);
+                    m_Chest = m_TreasureMap.CreateTreasureMapChest(m_From, true);
                     m_Chest.MoveToWorld(new Point3D(m_Location.X, m_Location.Y, m_Location.Z - 15), m_Map);
                 }
                 else

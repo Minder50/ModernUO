@@ -23,7 +23,7 @@ public class EnBuscaDelTesoroDeLaMagiaQuest : QuestSystem
     public override object Name => "En busca del tesoro de la magia";
 
     public override object OfferMessage =>
-        "Hola, soy un aventurero muy interesado en los tesoros del Inframundo. En especial busco la Orbe Mágica que está en algún lugar desconocido, en el Castillo de Camelot propiedad de un personaje muy poderoso. Si tienes éxito te recompensaré. Si aceptas tienes quince días para traermelo.";
+        "Hola, soy un aventurero muy interesado en los tesoros del Inframundo. En especial busco la Orbe Mágica que está en algún lugar desconocido, en el Castillo de Camelot propiedad de un personaje muy poderoso. Si tienes éxito te recompensaré. Si aceptas tienes cinco días para traermelo.";
 
     public override int Picture => 0x15B5;
 
@@ -42,7 +42,7 @@ public class EnBuscaDelTesoroDeLaMagiaQuest : QuestSystem
             return;
         }
 
-        _deadline = Core.Now + TimeSpan.FromDays(15);
+        _deadline = Core.Now + TimeSpan.FromDays(5);
         base.Accept();
 
         if (From.Quest == this)
@@ -59,7 +59,7 @@ public class EnBuscaDelTesoroDeLaMagiaQuest : QuestSystem
         }
 
         Cancel();
-        From.SendMessage("Se ha vencido el plazo de quince días para completar la misión.");
+        From.SendMessage("Se ha vencido el plazo de cinco días para completar la misión.");
         return true;
     }
 

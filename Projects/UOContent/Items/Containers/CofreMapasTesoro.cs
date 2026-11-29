@@ -73,5 +73,8 @@ public partial class CofreMapasTesoro : LockableContainer
         Locked = true;
     }
 
-    private void DropTreasureMap() => DropItem(new TreasureMap(6, Map.Felucca));
+    private void DropTreasureMap()
+    {
+        DropItem(Utility.Random(2) == 0 ? new TreasureMap(6, Map.Felucca) : new MapaDelOrbe());
+    }
 }

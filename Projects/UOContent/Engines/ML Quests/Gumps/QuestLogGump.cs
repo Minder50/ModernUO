@@ -1,3 +1,4 @@
+using Server.Engines.Quests;
 using Server.Gumps;
 using Server.Mobiles;
 using Server.Network;
@@ -86,6 +87,32 @@ namespace Server.Engines.MLQuests.Gumps
                     builder.AddButton(368, 140 + 21 * i, 0x26B0, 0x26B1, 6 + i, GumpButtonType.Reply, 1);
                 }
             }
+
+            var questCount = context?.QuestInstances.Count ?? 0;
+
+            if (_owner.Quest is { Objectives.Count: > 0 } activeQuest)
+            {
+                BaseQuestGump.AddHtmlObject(
+                    ref builder,
+                    98,
+                    140 + 21 * questCount,
+                    270,
+                    21,
+                    activeQuest.Name,
+                    BaseQuestGump.White,
+                    false,
+                    false
+                );
+                builder.AddButton(
+                    368,
+                    140 + 21 * questCount,
+                    0x26B0,
+                    0x26B1,
+                    6 + questCount,
+                    GumpButtonType.Reply,
+                    1
+                );
+            }
         }
 
         public override void OnResponse(NetState sender, in RelayInfo info)
@@ -96,16 +123,17 @@ namespace Server.Engines.MLQuests.Gumps
             }
 
             var context = MLQuestSystem.GetContext(_owner);
+            var instances = context?.QuestInstances;
+            var index = info.ButtonID - 6;
 
-            if (context == null)
+            if (index == (instances?.Count ?? 0) && _owner.Quest is { Objectives.Count: > 0 } activeQuest)
             {
+                sender.Mobile.CloseGump<QuestLogGump>();
+                activeQuest.ShowQuestLog();
                 return;
             }
 
-            var instances = context.QuestInstances;
-            var index = info.ButtonID - 6;
-
-            if (index >= instances.Count)
+            if (instances == null || index >= instances.Count)
             {
                 return;
             }
