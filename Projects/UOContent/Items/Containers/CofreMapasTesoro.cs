@@ -26,7 +26,9 @@ public partial class CofreMapasTesoro : LockableContainer
 
     public override string DefaultName => "a treasure map chest";
 
-    private void DeserializeRespawnTimer(TimeSpan delay) => _respawnTimer = Timer.DelayCall(delay, RespawnTreasureMap);
+    public override bool IsDecoContainer => false;
+
+    private void DeserializeRespawnTimer(TimeSpan delay) => Timer.DelayCall(delay, RespawnTreasureMap);
 
     public override void OnItemRemoved(Item item)
     {
