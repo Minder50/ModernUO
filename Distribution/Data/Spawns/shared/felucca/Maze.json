@@ -26,7 +26,7 @@
     "homeRange": 4,
     "walkingRange": -1,
     "entries": [
-      { "name": "etherealwarrior", "probability": 100, "maxCount": 2 },
+      { "name": "evilmage", "probability": 100, "maxCount": 2 },
       { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
     ]
   },
