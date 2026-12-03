@@ -1,0 +1,79 @@
+[
+  {
+    "$type": "Spawner",
+    "guid": "98a5c8da-36ef-49d1-87fd-ee6a23218979",
+    "name": "FE_Maze_1",
+    "location": [1217, 2301, 10],
+    "map": "Felucca",
+    "count": 1,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "spawnBounds": { "x1": 1217, "y1": 2301, "z1": -128, "x2": 1218, "y2": 2302, "z2": 128 },
+    "walkingRange": -1,
+    "entries": [
+      { "name": "lich", "probability": 100, "maxCount": 1 }
+    ]
+  },
+  {
+    "$type": "Spawner",
+    "guid": "4dff1593-ef90-45e2-a41d-3493772194d9",
+    "name": "FE_Maze_Casa",
+    "location": [1068, 2200, 5],
+    "map": "Felucca",
+    "count": 3,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "homeRange": 4,
+    "walkingRange": -1,
+    "entries": [
+      { "name": "etherealwarrior", "probability": 100, "maxCount": 2 },
+      { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
+    ]
+  },
+  {
+    "$type": "Spawner",
+    "guid": "223eef56-e1eb-4f52-8f65-7714cbb43c70",
+    "name": "FE_Maze_Piscina",
+    "location": [1070, 2264, 5],
+    "map": "Felucca",
+    "count": 3,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "homeRange": 4,
+    "walkingRange": -1,
+    "entries": [
+      { "name": "lich", "probability": 100, "maxCount": 2 },
+      { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
+    ]
+  },
+  {
+    "$type": "Spawner",
+    "guid": "cad95f63-19f4-4d07-bf01-eb26e1dc2371",
+    "name": "FE_Maze_3",
+    "location": [1219, 2209, 10],
+    "map": "Felucca",
+    "count": 1,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "spawnBounds": { "x1": 1219, "y1": 2209, "z1": -128, "x2": 1220, "y2": 2210, "z2": 128 },
+    "walkingRange": -1,
+    "entries": [
+      { "name": "lich", "probability": 100, "maxCount": 1 }
+    ]
+  },
+  {
+    "$type": "Spawner",
+    "guid": "9da74c07-faa6-427b-848d-d931b9de043f",
+    "name": "FE_Maze_2",
+    "location": [1250, 2264, 10],
+    "map": "Felucca",
+    "count": 1,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "spawnBounds": { "x1": 1250, "y1": 2264, "z1": -128, "x2": 1251, "y2": 2265, "z2": 128 },
+    "walkingRange": -1,
+    "entries": [
+      { "name": "lich", "probability": 100, "maxCount": 1 }
+    ]
+  }
+]
