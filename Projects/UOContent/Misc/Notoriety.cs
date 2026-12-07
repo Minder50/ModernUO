@@ -206,25 +206,52 @@ namespace Server.Misc
 
             var map = from.Map;
 
-            if ((map?.Rules & MapRules.HarmfulRestrictions) == 0)
-            {
-                return true; // In felucca, anything goes
-            }
-
             if (!from.Player && pmFrom?.AccessLevel != AccessLevel.Player)
             {
+                if ((map?.Rules & MapRules.HarmfulRestrictions) == 0)
+                {
+                    return true; // In felucca, anything goes
+                }
+
                 // Uncontrolled NPCs are only restricted by the young system
                 return CheckAggressor(from.Aggressors, target) || CheckAggressed(from.Aggressed, target) ||
                        (target as PlayerMobile)?.CheckYoungProtection(from) != true;
             }
 
-            var fromGuild = GetGuildFor(from.Guild as Guild, from);
-            var targetGuild = GetGuildFor(target.Guild as Guild, target);
-
-            if (fromGuild != null && targetGuild != null &&
-                (fromGuild == targetGuild || fromGuild.IsAlly(targetGuild) || fromGuild.IsEnemy(targetGuild)))
+            if (pmFrom != null && pmFrom == pmTarg)
             {
-                return true; // Guild allies or enemies can be harmful
+                return false;
+            }
+
+            if (pmFrom != null && pmTarg != null && Faction.Find(pmFrom) != null && Faction.Find(pmTarg) != null)
+            {
+                return true;
+            }
+
+            var fromGuild = GetGuildForHarmful(from);
+            var targetGuild = GetGuildForHarmful(target);
+
+            if (fromGuild != null && targetGuild != null)
+            {
+                if (fromGuild.IsEnemy(targetGuild))
+                {
+                    return true;
+                }
+
+                if (fromGuild == targetGuild)
+                {
+                    return false;
+                }
+
+                if (fromGuild.IsAlly(targetGuild))
+                {
+                    return false;
+                }
+            }
+
+            if ((map?.Rules & MapRules.HarmfulRestrictions) == 0)
+            {
+                return true; // In felucca, anything goes
             }
 
             if (bcTarg?.Controlled == true
@@ -239,6 +266,16 @@ namespace Server.Misc
             }
 
             return bcTarg?.InitialInnocent == true || Notoriety.Compute(from, target) != Notoriety.Innocent;
+        }
+
+        private static Guild GetGuildForHarmful(Mobile mobile)
+        {
+            if (mobile is BaseCreature { Controlled: true } creature && creature.GetMaster() is PlayerMobile master)
+            {
+                return master.Guild as Guild;
+            }
+
+            return GetGuildFor(mobile.Guild as Guild, mobile);
         }
 
         public static Guild GetGuildFor(Guild def, Mobile m)
