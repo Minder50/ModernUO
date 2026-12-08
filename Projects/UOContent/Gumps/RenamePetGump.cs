@@ -32,15 +32,15 @@ public class RenamePetGump : StaticGump<RenamePetGump>
         builder.AddPage();
         builder.AddBackground(0, 0, 320, 140, 5054);
         builder.AddBackground(10, 10, 300, 120, 3000);
-        builder.AddHtmlLocalized(20, 15, 280, 20, 3006098, 0x7FFF);
-        builder.AddHtml(20, 40, 280, 20, "Enter a new name for your pet:");
+        builder.AddHtml(20, 15, 280, 20, "Renombrar mascota");
+        builder.AddHtml(20, 40, 280, 20, "Escribe el nuevo nombre de tu mascota:");
         builder.AddTextEntryLimited(20, 65, 280, 20, 0x481, 0, _pet.Name, 16);
 
         builder.AddButton(45, 95, 0xFB7, 0xFB8, 1);
-        builder.AddHtmlLocalized(80, 97, 80, 20, 1011036, 0x7FFF); // OKAY
+        builder.AddHtml(80, 97, 80, 20, "Aceptar");
 
         builder.AddButton(170, 95, 0xFB1, 0xFB2, 0);
-        builder.AddHtmlLocalized(205, 97, 80, 20, 1060051, 0x7FFF); // CANCEL
+        builder.AddHtml(205, 97, 80, 20, "Cancelar");
     }
 
     public override void OnResponse(NetState sender, in RelayInfo info)

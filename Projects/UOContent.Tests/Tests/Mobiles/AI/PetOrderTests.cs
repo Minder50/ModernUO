@@ -933,6 +933,33 @@ public class PetOrderTests : IDisposable
     }
 
     [Fact]
+    public void SpeechRenameCommand_OpensRenameForOwner()
+    {
+        var (master, pet) = Spawn(new Point3D(1000, 1000, 0), new Point3D(1001, 1000, 0));
+        pet.Name = "Rex";
+        master.Hidden = true;
+
+        pet.AIObject.OnSpeech(new SpeechEventArgs(master, "Rex rename", MessageType.Regular, 0x3B2, []));
+
+        Assert.False(master.Hidden);
+        Assert.Equal(OrderType.Come, pet.ControlOrder);
+    }
+
+    [Fact]
+    public void SpeechRenameCommand_FromFriendDoesNotOpenRename()
+    {
+        var (master, pet) = Spawn(new Point3D(1000, 1000, 0), new Point3D(1001, 1000, 0));
+        var friend = SpawnPlayer(new Point3D(1002, 1000, 0));
+        pet.Name = "Rex";
+        pet.AddPetFriend(friend);
+        friend.Hidden = true;
+
+        pet.AIObject.OnSpeech(new SpeechEventArgs(friend, "Rex rename", MessageType.Regular, 0x3B2, []));
+
+        Assert.True(friend.Hidden);
+    }
+
+    [Fact]
     public void AllCommand_IssuesOnce()
     {
         var (master, pet) = Spawn(new Point3D(1000, 1000, 0), new Point3D(1001, 1000, 0));

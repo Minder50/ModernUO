@@ -218,6 +218,12 @@ public abstract partial class BaseAI
             return;
         }
 
+        if (isOwner && IsRenameCommand(e.Speech))
+        {
+            Mobile.IssueOrder(OrderType.Rename, e.Mobile);
+            return;
+        }
+
         var keyword = e.GetFirstKeyword(
             0x155, // *come
             0x156, // *drop
@@ -292,6 +298,16 @@ public abstract partial class BaseAI
                     break;
                 }
         }
+    }
+
+    private bool IsRenameCommand(string speech)
+    {
+        var name = Mobile.Name.AsSpan();
+        var command = speech.AsSpan();
+
+        return command.StartsWith(name, StringComparison.OrdinalIgnoreCase) && command.Length > name.Length &&
+               char.IsWhiteSpace(command[name.Length]) &&
+               command[name.Length..].Trim().Equals("rename", StringComparison.OrdinalIgnoreCase);
     }
 
     private void HandleTraining(Mobile from)
