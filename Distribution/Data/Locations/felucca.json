@@ -19,7 +19,7 @@
         }
       ],
       "locations": [
-        { "name": "Council of Mages", "location": [3750, 2241, 20] },
+        { "name": "Council of Mages", "location": [4469, 1486, 0] },
         { "name": "Minax", "location": [1172, 2593, 0] },
         { "name": "Shadowlords", "location": [969, 768, 0] },
         { "name": "True Britannians", "location": [1419, 1622, 20] }
