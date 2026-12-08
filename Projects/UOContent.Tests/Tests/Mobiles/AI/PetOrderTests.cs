@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Server;
+using Server.Collections;
+using Server.ContextMenus;
 using Server.Mobiles;
 using Xunit;
 
@@ -842,6 +844,24 @@ public class PetOrderTests : IDisposable
         new InternalEntry(3006107, 14, OrderType.Guard, true).OnClick(friend, pet); // Command: Guard
 
         Assert.Equal(OrderType.Follow, pet.ControlOrder);
+    }
+
+    [Fact]
+    public void ContextMenu_RenameIsLastOwnerEntry()
+    {
+        var (master, pet) = Spawn(new Point3D(1000, 1000, 0), new Point3D(1001, 1000, 0));
+        var entries = PooledRefList<ContextMenuEntry>.Create();
+
+        try
+        {
+            pet.AIObject.GetContextMenuEntries(master, ref entries);
+
+            Assert.Equal(3006098, entries[entries.Count - 1].Number);
+        }
+        finally
+        {
+            entries.Dispose();
+        }
     }
 
     [Fact]

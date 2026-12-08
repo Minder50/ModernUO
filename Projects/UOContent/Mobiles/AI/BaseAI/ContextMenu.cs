@@ -52,8 +52,6 @@ public abstract partial class BaseAI
             list.Add(new InternalEntry(3006109, 14, OrderType.Drop, !isDeadPet)); // Command: Drop
         }
 
-        list.Add(new InternalEntry(3006098, 14, OrderType.Rename, true)); // Rename
-
         if (!Mobile.Summoned && Mobile is not GrizzledMare)
         {
             list.Add(new InternalEntry(3006110, 14, OrderType.Friend, true));         // Add Friend
@@ -62,6 +60,7 @@ public abstract partial class BaseAI
         }
 
         list.Add(new InternalEntry(3006118, 14, OrderType.Release, true)); // Release
+        list.Add(new InternalEntry(3006098, 14, OrderType.Rename, true));  // Rename
     }
 
     private void AddPetFriendEntries(ref PooledRefList<ContextMenuEntry> list)

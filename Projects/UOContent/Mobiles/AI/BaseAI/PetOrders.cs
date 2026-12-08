@@ -14,6 +14,7 @@
  ************************************************************************/
 
 using System;
+using Server.Gumps;
 
 namespace Server.Mobiles;
 
@@ -541,9 +542,9 @@ public abstract partial class BaseAI
         {
             to?.SendMessage("You cannot rename a summoned creature.");
         }
-        else
+        else if (to != null && to == Mobile.ControlMaster)
         {
-            to?.SendMessage("Change name on pet health bar.");
+            RenamePetGump.DisplayTo(to, Mobile);
         }
 
         return ResumeInterrupted(previous, interruptedTarget);
