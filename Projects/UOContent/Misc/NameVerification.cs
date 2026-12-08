@@ -106,7 +106,8 @@ public static class NameVerification
         Validate(name, 2, 16, true, false, true, 1, SpaceDashPeriodQuote);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool ValidatePetName(ReadOnlySpan<char> name) => Validate(name, 1, 16, true, false, exceptions: null);
+    public static bool ValidatePetName(ReadOnlySpan<char> name) =>
+        Validate(name, 1, 16, true, true, false, int.MaxValue, null, Disallowed, DisallowedSearchValues, StartDisallowed);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool ValidateVendorName(ReadOnlySpan<char> name) => Validate(name, 1, 20, true, true);

@@ -17,12 +17,14 @@ public class NameVerificationTests
     }
 
     [Theory]
-    [InlineData("Mrs-Smith")]
+    [InlineData("Fido-Rex")]
     [InlineData("Mr. Whiskers")]
     [InlineData("Dog123")]
-    public void ValidatePetName_InvalidNames_ReturnsFalse(string name)
+    [InlineData("Bélén")]
+    [InlineData("Perro, ¡sí!")]
+    public void ValidatePetName_AllowsSpacesAccentsAndPunctuation(string name)
     {
-        Assert.False(NameVerification.ValidatePetName(name));
+        Assert.True(NameVerification.ValidatePetName(name));
     }
 
     [Theory]
