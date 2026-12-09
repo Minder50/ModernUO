@@ -1,9 +1,9 @@
 [
   {
     "$type": "Spawner",
-    "guid": "300ccd1b-0532-4655-9adc-8b4f5ec86d8b",
-    "name": "IM_Spawner_2",
-    "location": [1097, 1169, 1],
+    "guid": "76c80ae7-7d89-4a9d-8763-237f9e281890",
+    "name": "IM_Spawner_Navery_Entrada",
+    "location": [1081, 987, -20],
     "map": "TerMur",
     "count": 4,
     "minDelay": "00:05:00",
@@ -11,8 +11,41 @@
     "homeRange": 4,
     "walkingRange": -1,
     "entries": [
-      { "name": "lich", "probability": 100, "maxCount": 3, "properties": "Karma=-15000", "parameters": "" },
+      { "name": "wyvern", "probability": 100, "maxCount": 3 },
       { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
+    ]
+  },
+  {
+    "$type": "Spawner",
+    "guid": "369335ce-144a-47b0-abc4-7637976e0644",
+    "name": "IM_Spawner_NaveryLair",
+    "location": [1051, 862, -32],
+    "map": "TerMur",
+    "count": 8,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "homeRange": 25,
+    "walkingRange": -1,
+    "entries": [
+      { "name": "harrowertentacles", "probability": 100, "maxCount": 1, "properties": "", "parameters": "" },
+      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 2 },
+      { "name": "dragon", "probability": 100, "maxCount": 5 }
+    ],
+    "group": true
+  },
+  {
+    "$type": "Spawner",
+    "guid": "71842a3f-8acd-4451-9519-6b07178c6cc1",
+    "name": "IM_Spawner_Warrior",
+    "location": [1187, 1159, -41],
+    "map": "TerMur",
+    "count": 1,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "homeRange": 2,
+    "walkingRange": -1,
+    "entries": [
+      { "name": "etherealwarrior", "probability": 100, "maxCount": 1 }
     ]
   },
   {
@@ -33,9 +66,9 @@
   },
   {
     "$type": "Spawner",
-    "guid": "76c80ae7-7d89-4a9d-8763-237f9e281890",
-    "name": "IM_Spawner_Navery_Entrada",
-    "location": [1081, 987, -20],
+    "guid": "300ccd1b-0532-4655-9adc-8b4f5ec86d8b",
+    "name": "IM_Spawner_2",
+    "location": [1097, 1169, 1],
     "map": "TerMur",
     "count": 4,
     "minDelay": "00:05:00",
@@ -43,39 +76,38 @@
     "homeRange": 4,
     "walkingRange": -1,
     "entries": [
-      { "name": "wyvern", "probability": 100, "maxCount": 3 },
+      { "name": "lich", "probability": 100, "maxCount": 3, "properties": "Karma=-15000", "parameters": "" },
       { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
     ]
   },
   {
     "$type": "Spawner",
-    "guid": "4acb17de-33a1-436f-a349-70d3fa5509e8",
-    "name": "IM_Spawner_SalaTesoro",
-    "location": [1068, 1026, -37],
+    "guid": "753e99e0-8c9c-4b7e-bdf3-8e8503457435",
+    "name": "IM_Spawner_5",
+    "location": [1064, 1142, -37],
     "map": "TerMur",
-    "count": 4,
+    "count": 2,
     "minDelay": "00:05:00",
     "maxDelay": "00:10:00",
     "homeRange": 4,
     "walkingRange": -1,
     "entries": [
-      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 4 }
+      { "name": "ancientlich", "probability": 100, "maxCount": 2 }
     ]
   },
   {
     "$type": "Spawner",
-    "guid": "4eab9feb-6bb1-4ef0-aaf8-d5c6ba6b06d5",
-    "name": "IM_Spawner_DragonEsqueleto_Sala_2",
-    "location": [1231, 984, -27],
-    "map": "TerMur",
-    "count": 3,
+    "guid": "b5f59e40-d4f2-4909-9351-890a91f161d7",
+    "name": "IM_Spawner_Entrada",
+    "location": [4194, 3263, 5],
+    "map": "Trammel",
+    "count": 1,
     "minDelay": "00:05:00",
     "maxDelay": "00:10:00",
     "homeRange": 4,
-    "walkingRange": 4,
+    "walkingRange": -1,
     "entries": [
-      { "name": "skeletaldragon", "probability": 100, "maxCount": 2 },
-      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 1 }
+      { "name": "dragon", "probability": 100, "maxCount": 1, "properties": "Karma=-15000", "parameters": "" }
     ]
   },
   {
@@ -112,6 +144,37 @@
   },
   {
     "$type": "Spawner",
+    "guid": "4acb17de-33a1-436f-a349-70d3fa5509e8",
+    "name": "IM_Spawner_SalaTesoro",
+    "location": [1068, 1026, -37],
+    "map": "TerMur",
+    "count": 4,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "homeRange": 4,
+    "walkingRange": -1,
+    "entries": [
+      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 4 }
+    ]
+  },
+  {
+    "$type": "Spawner",
+    "guid": "4eab9feb-6bb1-4ef0-aaf8-d5c6ba6b06d5",
+    "name": "IM_Spawner_DragonEsqueleto_Sala_2",
+    "location": [1231, 984, -27],
+    "map": "TerMur",
+    "count": 3,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "homeRange": 4,
+    "walkingRange": 4,
+    "entries": [
+      { "name": "skeletaldragon", "probability": 100, "maxCount": 2 },
+      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 1 }
+    ]
+  },
+  {
+    "$type": "Spawner",
     "guid": "0879b26f-4a2c-40da-bc17-31b404898a9e",
     "name": "IM_Spawner_Salatrono_2",
     "location": [1044, 976, -30],
@@ -122,24 +185,42 @@
     "homeRange": 4,
     "walkingRange": 4,
     "entries": [
-      { "name": "fiercedragon", "probability": 100, "maxCount": 2 },
+      { "name": "dragon", "probability": 100, "maxCount": 2 },
       { "name": "treasurechestlevel4", "probability": 100, "maxCount": 1 }
     ]
   },
   {
     "$type": "Spawner",
-    "guid": "1e32a2de-6bfd-4e63-90f7-6f6697804aef",
-    "name": "IM_Spawner_Abyss_Entrada",
-    "location": [1144, 1086, -40],
+    "guid": "bd5f1a48-0409-446a-9ec3-c62ea40a20c6",
+    "name": "IM_Spawner_Abyss",
+    "location": [594, 902, -73],
+    "map": "TerMur",
+    "count": 8,
+    "minDelay": "00:05:00",
+    "maxDelay": "00:10:00",
+    "homeRange": 25,
+    "walkingRange": -1,
+    "entries": [
+      { "name": "serado", "probability": 100, "maxCount": 1, "properties": "", "parameters": "" },
+      { "name": "balron", "probability": 100, "maxCount": 5 },
+      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 2 }
+    ],
+    "group": true
+  },
+  {
+    "$type": "Spawner",
+    "guid": "aabb5473-f40e-4e0e-8ffd-3ca28649033c",
+    "name": "IM_Spawner_Salatrono_1",
+    "location": [1035, 987, -42],
     "map": "TerMur",
     "count": 3,
     "minDelay": "00:05:00",
     "maxDelay": "00:10:00",
-    "homeRange": 4,
+    "homeRange": 2,
     "walkingRange": -1,
     "entries": [
-      { "name": "ancientlich", "probability": 100, "maxCount": 2 },
-      { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
+      { "name": "dragon", "probability": 100, "maxCount": 2 },
+      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 1 }
     ]
   },
   {
@@ -176,25 +257,25 @@
   },
   {
     "$type": "Spawner",
-    "guid": "9510f528-c244-4d0c-aaaa-2d4734efcb50",
-    "name": "IM_Spawner_Salatrono_3",
-    "location": [1059, 976, -42],
+    "guid": "d694ca5d-f972-4881-85dd-ec9623343bcd",
+    "name": "IM_Spawner_6",
+    "location": [1147, 991, -39],
     "map": "TerMur",
     "count": 3,
     "minDelay": "00:05:00",
     "maxDelay": "00:10:00",
     "homeRange": 4,
-    "walkingRange": 4,
+    "walkingRange": -1,
     "entries": [
-      { "name": "fiercedragon", "probability": 100, "maxCount": 2 },
-      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 1 }
+      { "name": "lich", "probability": 100, "maxCount": 2 },
+      { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
     ]
   },
   {
     "$type": "Spawner",
-    "guid": "4c7405b8-db73-4da8-b5d2-5b2a2ba098e7",
-    "name": "IM_Spawner_4",
-    "location": [1107, 1131, -52],
+    "guid": "1e32a2de-6bfd-4e63-90f7-6f6697804aef",
+    "name": "IM_Spawner_Abyss_Entrada",
+    "location": [1144, 1086, -40],
     "map": "TerMur",
     "count": 3,
     "minDelay": "00:05:00",
@@ -226,71 +307,19 @@
   },
   {
     "$type": "Spawner",
-    "guid": "d694ca5d-f972-4881-85dd-ec9623343bcd",
-    "name": "IM_Spawner_6",
-    "location": [1147, 991, -39],
+    "guid": "9510f528-c244-4d0c-aaaa-2d4734efcb50",
+    "name": "IM_Spawner_Salatrono_3",
+    "location": [1059, 976, -42],
     "map": "TerMur",
     "count": 3,
     "minDelay": "00:05:00",
     "maxDelay": "00:10:00",
     "homeRange": 4,
-    "walkingRange": -1,
+    "walkingRange": 4,
     "entries": [
-      { "name": "lich", "probability": 100, "maxCount": 2 },
-      { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
-    ]
-  },
-  {
-    "$type": "Spawner",
-    "guid": "369335ce-144a-47b0-abc4-7637976e0644",
-    "name": "IM_Spawner_NaveryLair",
-    "location": [1051, 862, -32],
-    "map": "TerMur",
-    "count": 8,
-    "minDelay": "00:05:00",
-    "maxDelay": "00:10:00",
-    "homeRange": 25,
-    "walkingRange": -1,
-    "entries": [
-      { "name": "harrowertentacles", "probability": 100, "maxCount": 1, "properties": "", "parameters": "" },
-      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 2 },
-      { "name": "dragon", "probability": 100, "maxCount": 5 }
-    ],
-    "group": true
-  },
-  {
-    "$type": "Spawner",
-    "guid": "aabb5473-f40e-4e0e-8ffd-3ca28649033c",
-    "name": "IM_Spawner_Salatrono_1",
-    "location": [1029, 985, -42],
-    "map": "TerMur",
-    "count": 3,
-    "minDelay": "00:05:00",
-    "maxDelay": "00:10:00",
-    "homeRange": 4,
-    "walkingRange": -1,
-    "entries": [
-      { "name": "fiercedragon", "probability": 100, "maxCount": 2 },
+      { "name": "dragon", "probability": 100, "maxCount": 2 },
       { "name": "treasurechestlevel4", "probability": 100, "maxCount": 1 }
     ]
-  },
-  {
-    "$type": "Spawner",
-    "guid": "bd5f1a48-0409-446a-9ec3-c62ea40a20c6",
-    "name": "IM_Spawner_Abyss",
-    "location": [594, 902, -73],
-    "map": "TerMur",
-    "count": 8,
-    "minDelay": "00:05:00",
-    "maxDelay": "00:10:00",
-    "homeRange": 25,
-    "walkingRange": -1,
-    "entries": [
-      { "name": "serado", "probability": 100, "maxCount": 1, "properties": "", "parameters": "" },
-      { "name": "balron", "probability": 100, "maxCount": 5 },
-      { "name": "treasurechestlevel4", "probability": 100, "maxCount": 2 }
-    ],
-    "group": true
   },
   {
     "$type": "Spawner",
@@ -309,32 +338,18 @@
   },
   {
     "$type": "Spawner",
-    "guid": "753e99e0-8c9c-4b7e-bdf3-8e8503457435",
-    "name": "IM_Spawner_5",
-    "location": [1064, 1142, -37],
+    "guid": "4c7405b8-db73-4da8-b5d2-5b2a2ba098e7",
+    "name": "IM_Spawner_4",
+    "location": [1107, 1131, -52],
     "map": "TerMur",
-    "count": 2,
+    "count": 3,
     "minDelay": "00:05:00",
     "maxDelay": "00:10:00",
     "homeRange": 4,
     "walkingRange": -1,
     "entries": [
-      { "name": "ancientlich", "probability": 100, "maxCount": 2 }
-    ]
-  },
-  {
-    "$type": "Spawner",
-    "guid": "b5f59e40-d4f2-4909-9351-890a91f161d7",
-    "name": "IM_Spawner_Entrada",
-    "location": [4194, 3263, 5],
-    "map": "Trammel",
-    "count": 1,
-    "minDelay": "00:05:00",
-    "maxDelay": "00:10:00",
-    "homeRange": 4,
-    "walkingRange": -1,
-    "entries": [
-      { "name": "dragon", "probability": 100, "maxCount": 1, "properties": "Karma=-15000", "parameters": "" }
+      { "name": "ancientlich", "probability": 100, "maxCount": 2 },
+      { "name": "treasurechestlevel3", "probability": 100, "maxCount": 1 }
     ]
   },
   {
@@ -351,21 +366,6 @@
     "entries": [
       { "name": "lich", "probability": 100, "maxCount": 2 },
       { "name": "treasurechestlevel4", "probability": 100, "maxCount": 1 }
-    ]
-  },
-  {
-    "$type": "Spawner",
-    "guid": "71842a3f-8acd-4451-9519-6b07178c6cc1",
-    "name": "IM_Spawner_Warrior",
-    "location": [1187, 1159, -41],
-    "map": "TerMur",
-    "count": 1,
-    "minDelay": "00:05:00",
-    "maxDelay": "00:10:00",
-    "homeRange": 2,
-    "walkingRange": -1,
-    "entries": [
-      { "name": "etherealwarrior", "probability": 100, "maxCount": 1 }
     ]
   }
 ]
