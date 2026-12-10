@@ -353,6 +353,26 @@ namespace Server.Mobiles
             UpdateHouseCount();
         }
 
+        public bool IsAdditionalOwnedHouse(BaseHouse house) =>
+            house != null && house.Owner == this && _otrasPropiedades.Contains(house);
+
+        public bool SelectPrimaryHouse(BaseHouse house)
+        {
+            if (!IsAdditionalOwnedHouse(house) || !_otrasPropiedades.Remove(house))
+            {
+                return false;
+            }
+
+            if (_priPropiedad?.Deleted == false && _priPropiedad.Owner == this)
+            {
+                _otrasPropiedades.Add(_priPropiedad);
+            }
+
+            _priPropiedad = house;
+            UpdateHouseCount();
+            return true;
+        }
+
         public void RemoveHouse(BaseHouse house)
         {
             if (house == null)

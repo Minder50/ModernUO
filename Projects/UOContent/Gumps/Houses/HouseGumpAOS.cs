@@ -463,7 +463,25 @@ namespace Server.Gumps
                             isOwner && _house.MovingCrate == null && _house.InternalizedVendors.Count == 0
                         ); // Demolish House
                         AddButtonLabeled(ref builder, 10, 150, GetButtonID(6, 1), 1061797, isOwner); // Trade House
-                        AddButtonLabeled(ref builder, 10, 190, GetButtonID(6, 2), 1061798, false);   // Make Primary
+
+                        if (_from is PlayerMobile player && _house.Owner == player)
+                        {
+                            if (player.PriPropiedad == _house)
+                            {
+                                builder.AddLabel(45, 190, 0x3F, "Seleccionada como primera casa");
+                            }
+                            else if (player.IsAdditionalOwnedHouse(_house))
+                            {
+                                builder.AddButton(10, 190, 4005, 4007, GetButtonID(6, 2));
+                                builder.AddHtml(
+                                    45,
+                                    190,
+                                    240,
+                                    20,
+                                    Html.Color("Seleccionar como primera casa", 0xFFFFFF)
+                                );
+                            }
+                        }
 
                         break;
                     }
@@ -1505,8 +1523,14 @@ namespace Server.Gumps
 
                                     break;
                                 }
-                            case 2: // Make Primary
+                            case 2: // Select primary house
                                 {
+                                    if (_from is PlayerMobile player && _house.Owner == player &&
+                                        player.SelectPrimaryHouse(_house))
+                                    {
+                                        DisplayTo(from, _house, HouseGumpPageAOS.Ownership);
+                                    }
+
                                     break;
                                 }
                         }

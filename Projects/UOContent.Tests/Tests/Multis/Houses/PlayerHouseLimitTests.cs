@@ -90,6 +90,41 @@ public class PlayerHouseLimitTests : IDisposable
         Assert.Same(house, newOwner.PriPropiedad);
     }
 
+    [Fact]
+    public void SelectingAdditionalOwnedHouseSwapsPrimaryWithoutChangingCount()
+    {
+        var owner = NewPlayer(1800);
+        var firstHouse = NewHouse(owner, 1800);
+        owner.Privilegiado = true;
+        owner.MaxCasas = 2;
+        var secondHouse = NewHouse(owner, 1850);
+
+        Assert.True(owner.IsAdditionalOwnedHouse(secondHouse));
+        Assert.True(owner.SelectPrimaryHouse(secondHouse));
+
+        Assert.Same(secondHouse, owner.PriPropiedad);
+        Assert.True(owner.IsAdditionalOwnedHouse(firstHouse));
+        Assert.Equal(2, owner.NumCasas);
+
+        Assert.True(owner.SelectPrimaryHouse(firstHouse));
+        Assert.Same(firstHouse, owner.PriPropiedad);
+        Assert.True(owner.IsAdditionalOwnedHouse(secondHouse));
+        Assert.Equal(2, owner.NumCasas);
+    }
+
+    [Fact]
+    public void CoOwnedHouseCannotBeSelectedAsPrimary()
+    {
+        var owner = NewPlayer(1900);
+        var coOwner = NewPlayer(1950);
+        var house = NewHouse(owner, 1900);
+        house.AddCoOwner(owner, coOwner);
+
+        Assert.False(coOwner.IsAdditionalOwnedHouse(house));
+        Assert.False(coOwner.SelectPrimaryHouse(house));
+        Assert.Null(coOwner.PriPropiedad);
+    }
+
     public void Dispose()
     {
         foreach (var house in _houses)
