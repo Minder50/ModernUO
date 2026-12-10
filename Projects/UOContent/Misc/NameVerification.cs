@@ -6,6 +6,8 @@ namespace Server.Misc;
 
 public static class NameVerification
 {
+    public const int MaxPetNameLength = 25;
+
     public static readonly SearchValues<char> AlphaNumeric = SearchValues.Create(
         '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
         'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J',
@@ -107,7 +109,7 @@ public static class NameVerification
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool ValidatePetName(ReadOnlySpan<char> name) =>
-        Validate(name, 1, 16, true, true, false, int.MaxValue, null, Disallowed, DisallowedSearchValues, StartDisallowed);
+        Validate(name, 1, MaxPetNameLength, true, true, false, int.MaxValue, null, Disallowed, DisallowedSearchValues, StartDisallowed);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool ValidateVendorName(ReadOnlySpan<char> name) => Validate(name, 1, 20, true, true);

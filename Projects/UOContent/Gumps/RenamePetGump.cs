@@ -34,7 +34,7 @@ public class RenamePetGump : StaticGump<RenamePetGump>
         builder.AddBackground(10, 10, 300, 120, 3000);
         builder.AddHtml(20, 15, 280, 20, "Renombrar mascota");
         builder.AddHtml(20, 40, 280, 20, "Escribe el nuevo nombre de tu mascota:");
-        builder.AddTextEntryLimitedPlaceholder(20, 65, 280, 20, 0x481, 0, "petName", 16);
+        builder.AddTextEntryLimitedPlaceholder(20, 65, 280, 20, 0x481, 0, "petName", NameVerification.MaxPetNameLength);
 
         builder.AddButton(45, 95, 0xFB7, 0xFB8, 1);
         builder.AddHtml(80, 97, 80, 20, "Aceptar");

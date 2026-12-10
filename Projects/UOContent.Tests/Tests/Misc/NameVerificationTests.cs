@@ -27,6 +27,18 @@ public class NameVerificationTests
         Assert.True(NameVerification.ValidatePetName(name));
     }
 
+    [Fact]
+    public void ValidatePetName_AllowsMaximumLength()
+    {
+        Assert.True(NameVerification.ValidatePetName("1234567890123456789012345"));
+    }
+
+    [Fact]
+    public void ValidatePetName_RejectsNamesOverMaximumLength()
+    {
+        Assert.False(NameVerification.ValidatePetName("12345678901234567890123456"));
+    }
+
     [Theory]
     [InlineData("Blacksmith12")]
     [InlineData("Baker")]
