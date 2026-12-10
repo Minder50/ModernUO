@@ -468,7 +468,7 @@ namespace Server.Gumps
                         {
                             if (player.PriPropiedad == _house)
                             {
-                                builder.AddLabel(45, 190, 0x3F, "Seleccionada como primera casa");
+                                builder.AddLabel(45, 190, 0x3F, "Seleccionada como casa principal");
                             }
                             else if (player.IsAdditionalOwnedHouse(_house))
                             {
@@ -478,7 +478,7 @@ namespace Server.Gumps
                                     190,
                                     240,
                                     20,
-                                    Html.Color("Seleccionar como primera casa", 0xFFFFFF)
+                                    Html.Color("Seleccionar como casa principal", 0xFFFFFF)
                                 );
                             }
                         }
