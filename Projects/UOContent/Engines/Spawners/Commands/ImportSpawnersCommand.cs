@@ -293,18 +293,13 @@ public static class ImportSpawnersCommand
         }
     }
 
-    private static void TraceException(Exception ex, string message = "")
+    private static void TraceException(Exception ex, string message)
     {
         try
         {
             using var op = new StreamWriter("spawner-errors.log", true);
             op.WriteLine("# {0}", Core.Now);
-
-            if (!string.IsNullOrEmpty(message))
-            {
-                op.WriteLine(message);
-            }
-
+            op.WriteLine(message);
             op.WriteLine(ex);
 
             op.WriteLine();
@@ -315,9 +310,7 @@ public static class ImportSpawnersCommand
             // ignored
         }
 
-#if DEBUG
-        logger.Error(ex, message);
-#endif
+        logger.Error(ex, "{Message}", message);
     }
 
     private static void ImportPremiumSpawners(

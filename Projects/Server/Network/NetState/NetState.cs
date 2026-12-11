@@ -33,6 +33,9 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
 {
     private static readonly ILogger logger = LogFactory.GetLogger(typeof(NetState));
 
+    private const string NetworkErrorsLogPath = "Logs/network-errors.log";
+    private const string NetworkDisconnectsLogPath = "Logs/network-disconnects.log";
+
     private const int HuePickerCap = 512;
     private const int MenuCap = 512;
     private const int PacketPerSecondThreshold = 3000;
@@ -81,6 +84,7 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
     internal ParserState _parserState = ParserState.AwaitingNextPacket;
     internal ProtocolState _protocolState = ProtocolState.AwaitingSeed;
     private bool _packetLogging;
+    private string _packetLogPath;
 
     // Before the login packet the first byte may be ciphertext, so matching an info packet id proves nothing
     private bool IsPostAuth =>
@@ -125,6 +129,9 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
     public static void Configure()
     {
         _packetLoggingPath = ServerConfiguration.GetSetting("netstate.packetLoggingPath", Path.Combine(Core.BaseDirectory, "Packets"));
+
+        // PendingSave counts: the serialization threads are already awake by then
+        FileLog.CanWrite = static () => World.WorldState is WorldState.Running or WorldState.WritingSave;
 
         // Initialize IORingGroup and buffer pools
         ConfigureNetwork();
@@ -440,11 +447,6 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void LogInfo(string text)
-    {
-        logger.Information("Client: {NetState}: {Message}", this, text);
-    }
-
     public void AddMenu(IMenu menu)
     {
         Menus ??= [];
@@ -518,10 +520,7 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
 #if THREADGUARD
             if (Thread.CurrentThread != Core.Thread)
             {
-                Utility.PushColor(ConsoleColor.Red);
-                Console.WriteLine("Attempting to get pipe buffer from wrong thread!");
-                Console.WriteLine(new StackTrace());
-                Utility.PopColor();
+                logger.Error("Attempting to get pipe buffer from wrong thread!\n{StackTrace}", new StackTrace());
 
                 buffer = Array.Empty<byte>();
                 return false;
@@ -761,44 +760,24 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
 
     private void StartPacketLog()
     {
-        try
-        {
-            var logDir = Path.Combine(_packetLoggingPath, _toString);
-            PathUtility.EnsureDirectory(logDir);
-            var logPath = Path.Combine(logDir, "packets.log");
-            using var op = new StreamWriter(logPath, true);
-
-            op.WriteLine(">>>>>>>>>> Logging started {0:yyyy/MM/dd HH:mm::ss} <<<<<<<<<<", Core.Now);
-            op.WriteLine();
-            op.WriteLine();
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
-        }
+        _packetLogPath ??= Path.Combine(_packetLoggingPath, _toString, "packets.log");
+        FileLog.Write(_packetLogPath, ">>>>>>>>>> Logging started {Time:yyyy/MM/dd HH:mm:ss} <<<<<<<<<<", Core.Now);
     }
 
     private void LogPacket(ReadOnlySpan<byte> buffer, bool incoming)
     {
-        try
-        {
-            var logDir = Path.Combine(_packetLoggingPath, _toString);
-            PathUtility.EnsureDirectory(logDir);
-            var logPath = Path.Combine(logDir, "packets.log");
+        const string incomingStr = "Client -> Server";
+        const string outgoingStr = "Server -> Client";
 
-            const string incomingStr = "Client -> Server";
-            const string outgoingStr = "Server -> Client";
-
-            using var sw = new StreamWriter(logPath, true);
-            sw.WriteLine($"{Core.Now:HH:mm:ss.ffff}: {(incoming ? incomingStr : outgoingStr)} 0x{buffer[0]:X2} (Length: {buffer.Length})");
-            sw.FormatBuffer(buffer);
-            sw.WriteLine();
-            sw.WriteLine();
-        }
-        catch
-        {
-            // ignored
-        }
+        FileLog.Write(
+            _packetLogPath,
+            "{Time:HH:mm:ss.ffff}: {Direction} 0x{PacketId:X2} (Length: {Length}){Dump}",
+            Core.Now,
+            incoming ? incomingStr : outgoingStr,
+            buffer[0],
+            buffer.Length,
+            new HexDump(buffer)
+        );
     }
 
     private void DecryptRecvBuffer(int bytesReceived)
@@ -1163,9 +1142,6 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
         }
         catch (Exception ex)
         {
-#if DEBUG
-            Console.WriteLine(ex);
-#endif
             TraceException(ex);
             Disconnect("Exception during HandleReceive");
         }
@@ -1332,46 +1308,10 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
         Disconnect("Disconnecting due to inactivity.");
     }
 
-    public void Trace(ReadOnlySpan<byte> buffer)
-    {
-        // We don't have data, so nothing to trace
-        if (buffer.Length == 0)
-        {
-            return;
-        }
-
-        try
-        {
-            using var sw = new StreamWriter("unhandled-packets.log", true);
-            sw.WriteLine("Client: {0}: Unhandled packet 0x{1:X2}", this, buffer[0]);
-            sw.FormatBuffer(buffer);
-            sw.WriteLine();
-            sw.WriteLine();
-        }
-        catch
-        {
-            // ignored
-        }
-    }
-
     public static void TraceException(Exception ex)
     {
-        try
-        {
-            using var op = new StreamWriter("network-errors.log", true);
-            op.WriteLine("# {0}", Core.Now);
-
-            op.WriteLine(ex);
-
-            op.WriteLine();
-            op.WriteLine();
-        }
-        catch
-        {
-            // ignored
-        }
-
-        Console.WriteLine(ex);
+        logger.Error(ex, "Network error");
+        FileLog.Write(NetworkErrorsLogPath, "{Time:yyyy/MM/dd HH:mm:ss}: {Exception}", Core.Now, ex);
     }
 
     /// <summary>
@@ -1401,21 +1341,7 @@ public partial class NetState : IComparable<NetState>, IValueLinkListNode<NetSta
             return;
         }
 
-        try
-        {
-            using var op = new StreamWriter("network-disconnects.log", true);
-            op.WriteLine($"# {Core.Now}");
-
-            op.WriteLine($"NetState: {ip}");
-            op.WriteLine(reason);
-
-            op.WriteLine();
-            op.WriteLine();
-        }
-        catch (Exception ex)
-        {
-            TraceException(ex);
-        }
+        FileLog.Write(NetworkDisconnectsLogPath, "{Time:yyyy/MM/dd HH:mm:ss}: {Address}: {Reason}", Core.Now, ip, reason);
     }
 
     private void DisposeInternal() => Dispose();
