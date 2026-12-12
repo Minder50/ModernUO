@@ -5,6 +5,7 @@ using System.Text;
 using Server;
 using Server.Gumps;
 using Server.Items;
+using Server.Mobiles;
 using Server.Network;
 using Server.Tests.Network;
 using Xunit;
@@ -46,12 +47,12 @@ public class PropsGumpTextDefinitionTests : IDisposable
         _states.Clear();
     }
 
-    private (Mobile From, NetState State) CreateStaff()
+    private (Mobile From, NetState State) CreateStaff(AccessLevel accessLevel = AccessLevel.GameMaster)
     {
         var ns = PacketTestUtilities.CreateTestNetState();
         _states.Add(ns);
 
-        var from = new Mobile { AccessLevel = AccessLevel.GameMaster };
+        var from = new Mobile { AccessLevel = accessLevel };
         from.MoveToWorld(new Point3D(1000, 1000, 0), Map.Felucca);
         _mobiles.Add(from);
 
@@ -104,6 +105,19 @@ public class PropsGumpTextDefinitionTests : IDisposable
         var ranges = new[] { new Range(0, block.Length) };
 
         return new RelayInfo(buttonId, ReadOnlySpan<int>.Empty, ids, ranges, block);
+    }
+
+    [Fact]
+    public void PriPropiedadArrowOpensViewHousesForThePlayerInProps()
+    {
+        var (from, ns) = CreateStaff(AccessLevel.Administrator);
+        var player = new PlayerMobile { Player = true };
+        player.MoveToWorld(new Point3D(1001, 1000, 0), Map.Felucca);
+        _mobiles.Add(player);
+
+        PressPropertyButton(from, ns, player, nameof(PlayerMobile.PriPropiedad));
+
+        Assert.NotNull(ns.FindGump<ViewHousesGump>());
     }
 
     [Fact]

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using Server.Commands;
 using Server.Commands.Generic;
+using Server.Mobiles;
 using Server.Network;
 using static Server.Types;
 using static Server.Attributes;
@@ -140,11 +141,14 @@ namespace Server.Gumps
                 {
                     var cpa = GetCPA(prop);
                     var canModify = cpa?.ReadOnly == false && m_Mobile.AccessLevel >= cpa.WriteLevel && (prop.CanWrite || cpa.CanModify);
+                    var canViewPlayerHouses = m_Object is PlayerMobile &&
+                                              prop.Name == nameof(PlayerMobile.PriPropiedad) &&
+                                              m_Mobile.AccessLevel >= AccessLevel.Administrator;
 
                     this.AddPropsEntryNameValue(
                         ref x, ref y, NameWidth, ValueWidth,
                         prop.Name, ValueToString(prop),
-                        canModify, i + 3
+                        canModify || canViewPlayerHouses, i + 3
                     );
                 }
             }
@@ -204,6 +208,13 @@ namespace Server.Gumps
                         if (prop == null)
                         {
                             return;
+                        }
+
+                        if (m_Object is PlayerMobile player && prop.Name == nameof(PlayerMobile.PriPropiedad) &&
+                            from.AccessLevel >= AccessLevel.Administrator)
+                        {
+                            from.SendGump(new ViewHousesGump(from, ViewHousesGump.GetHouses(player), null));
+                            break;
                         }
 
                         if (CommandPropertyGuard.Check(prop, from.AccessLevel, PropertyAccess.ReadWrite) != null)

@@ -32,6 +32,24 @@ public class PlayerHouseLimitTests : IDisposable
     }
 
     [Fact]
+    public void DeletingPrimaryPromotesFirstAdditionalOwnedHouse()
+    {
+        var owner = NewPlayer(1450);
+        var primary = NewHouse(owner, 1450);
+        owner.Privilegiado = true;
+        owner.MaxCasas = 3;
+        var nextPrimary = NewHouse(owner, 1500);
+        var remainingHouse = NewHouse(owner, 1550);
+
+        primary.Delete();
+
+        Assert.Same(nextPrimary, owner.PriPropiedad);
+        Assert.False(owner.IsAdditionalOwnedHouse(nextPrimary));
+        Assert.True(owner.IsAdditionalOwnedHouse(remainingHouse));
+        Assert.Equal(2, owner.NumCasas);
+    }
+
+    [Fact]
     public void RevokingPrivilegeDeletesAdditionalOwnedHouses()
     {
         var owner = NewPlayer(1500);
