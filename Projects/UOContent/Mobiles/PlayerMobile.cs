@@ -239,7 +239,7 @@ namespace Server.Mobiles
         public int NumCasas => _numCasas;
 
         [CommandProperty(AccessLevel.Administrator)]
-        public int MaxCasas
+        public int NumMaxCasas
         {
             get => _maxCasas;
             set
@@ -309,11 +309,11 @@ namespace Server.Mobiles
                 changedBy?.Name ?? Name,
                 changedBy?.Account?.Username ?? Account?.Username ?? "Unknown",
                 NumCasas,
-                MaxCasas
+                NumMaxCasas
             );
         }
 
-        public bool CanAddHouse(BaseHouse house = null) => NumCasas < MaxCasas ||
+        public bool CanAddHouse(BaseHouse house = null) => NumCasas < NumMaxCasas ||
             house != null && (_priPropiedad == house || _otrasPropiedades.Contains(house));
 
         public void AddOwnedHouse(BaseHouse house)
@@ -3458,7 +3458,7 @@ namespace Server.Mobiles
             _otrasPropiedades.Tidy();
             writer.Write(_otrasPropiedades);
             writer.Write(NumCasas);
-            writer.Write(MaxCasas);
+            writer.Write(NumMaxCasas);
             writer.Write(Privilegiado);
         }
 

@@ -37,7 +37,7 @@ public class PlayerHouseLimitTests : IDisposable
         var owner = NewPlayer(1450);
         var primary = NewHouse(owner, 1450);
         owner.Privilegiado = true;
-        owner.MaxCasas = 3;
+        owner.NumMaxCasas = 3;
         var nextPrimary = NewHouse(owner, 1500);
         var remainingHouse = NewHouse(owner, 1550);
 
@@ -55,11 +55,11 @@ public class PlayerHouseLimitTests : IDisposable
         var owner = NewPlayer(1500);
         var primary = NewHouse(owner, 1500);
 
-        owner.MaxCasas = 3;
-        Assert.Equal(1, owner.MaxCasas);
+        owner.NumMaxCasas = 3;
+        Assert.Equal(1, owner.NumMaxCasas);
 
         owner.Privilegiado = true;
-        owner.MaxCasas = 2;
+        owner.NumMaxCasas = 2;
         var additional = NewHouse(owner, 1550);
 
         Assert.Equal(2, owner.NumCasas);
@@ -71,7 +71,7 @@ public class PlayerHouseLimitTests : IDisposable
         Assert.True(additional.Deleted);
         Assert.Same(primary, owner.PriPropiedad);
         Assert.Equal(1, owner.NumCasas);
-        Assert.Equal(1, owner.MaxCasas);
+        Assert.Equal(1, owner.NumMaxCasas);
     }
 
     [Fact]
@@ -114,7 +114,7 @@ public class PlayerHouseLimitTests : IDisposable
         var owner = NewPlayer(1800);
         var firstHouse = NewHouse(owner, 1800);
         owner.Privilegiado = true;
-        owner.MaxCasas = 2;
+        owner.NumMaxCasas = 2;
         var secondHouse = NewHouse(owner, 1850);
 
         Assert.True(owner.IsAdditionalOwnedHouse(secondHouse));
