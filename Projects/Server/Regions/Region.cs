@@ -163,7 +163,6 @@ public class Region : IComparable<Region>, IValueLinkListNode<Region>
         Parent = parent;
         Area = area;
         Dynamic = true;
-        Music = DefaultMusic;
 
         if (Parent == null)
         {
@@ -207,6 +206,9 @@ public class Region : IComparable<Region>, IValueLinkListNode<Region>
     [JsonConverter(typeof(RegionByNameConverter))]
     public Region Parent { get; private set; }
 
+    // A region file names its parent, which may be in a file read later; the loader sets it once every file is read.
+    internal void ResolveParent(Region parent) => Parent = parent;
+
     public List<Region> Children { get; } = new();
 
     public Rectangle3D[] Area { get; }
@@ -223,7 +225,18 @@ public class Region : IComparable<Region>, IValueLinkListNode<Region>
 
     public Point3D GoLocation { get; set; }
 
-    public MusicName Music { get; set; }
+    // Invalid is -1; the zero default is a real track (OldUlt01).
+    private MusicName _music = MusicName.Invalid;
+
+    /// <summary>
+    /// The region's own music, or <see cref="DefaultMusic"/> when none is set. Resolved on read because JSON assigns
+    /// <see cref="Parent"/> after construction.
+    /// </summary>
+    public MusicName Music
+    {
+        get => _music != MusicName.Invalid ? _music : DefaultMusic;
+        set => _music = value;
+    }
 
     public bool IsDefault => Map.DefaultRegion == this;
     public virtual MusicName DefaultMusic => Parent?.Music ?? MusicName.Invalid;
